@@ -144,7 +144,7 @@ footer{padding:clamp(80px,10vw,170px) var(--g) 28px}footer img{width:100%;filter
   .v-cut{clip-path:inset(0 calc((1 - var(--e))*100%) 0 0)}
   [data-step="4"] #draw .m path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--e))}[data-step="4"] #draw .m circle{opacity:var(--e)}
   .screen[data-step="5"] .v-part{transform:scale(calc(1.5 - .5*var(--e)))}
-  .probe{aspect-ratio:4/3}.portrait{height:460px}.portrait img{height:100%;width:auto;max-width:none;position:relative;left:50%;transform:translateX(-50%)}
+  .probe{aspect-ratio:4/3}
   #seq{width:136vw;top:45%}.parts{bottom:104px;width:auto;left:var(--g);right:var(--g);transform:none;flex-wrap:wrap;gap:8px 16px;justify-content:flex-start;font-size:15px;text-align:left}.parts li{flex:none;border:0;padding:0}.parts li:not(:last-child)::after{content:"→";color:var(--accent);margin-left:16px}
   .road{grid-template-columns:minmax(0,1fr);margin-left:8px}.road li{border-top:0;border-left:2px solid #ffffff40;padding:0 0 30px 28px}.road li::before{left:-9px;top:7px}.patents li{grid-template-columns:minmax(0,1fr)}
   .gcode{grid-template-columns:minmax(0,1fr)}#code{columns:2}
