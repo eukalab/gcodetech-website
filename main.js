@@ -1,6 +1,5 @@
 {
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const NS='http://www.w3.org/2000/svg';
 const store={get(k){try{return sessionStorage.getItem(k)}catch{return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}}};
@@ -79,15 +78,15 @@ function onScroll(){queued=false;const H=innerHeight;
   const z=prog(zoom),d=clamp((z-.07)/.21);
   heroText.style.opacity=1-clamp((z-.01)/.09);heroText.inert=z>.08;
   zoom.style.setProperty('--d',d);zoom.classList.toggle('live',d>.5);
-  zoom.style.setProperty('--l',clamp((z-.38)/.16));zoom.style.setProperty('--p',calm?0:clamp((z-.34)/.5));
+  zoom.style.setProperty('--l',clamp((z-.38)/.16));zoom.style.setProperty('--p',clamp((z-.34)/.5));
   asks.forEach(l=>l.classList.toggle('in',l.getBoundingClientRect().top<H*.72));
   /* G코드 그림: 보이기 시작할 때부터 화면을 지나가는 거리의 47%까지 천천히 그려 절반 전에 완성 */
-  const f=svg.getBoundingClientRect(),from=H,to=H-(H+f.height)*.47;drawPath(calm?1:clamp((from-f.top)/(from-to)));
+  const f=svg.getBoundingClientRect(),from=H,to=H-(H+f.height)*.47;drawPath(clamp((from-f.top)/(from-to)));
   /* 공정: PC는 단계가 화면 중간에 오면 재생, 모바일은 단계마다 스크롤 절반이 되기 전에(45%) 완성 */
   const wide=innerWidth>900,line=H*(wide?.5:.74);let s=0;steps.forEach((l,i)=>{if(l.getBoundingClientRect().top<line)s=i});
   if(screen.dataset.step!==String(s))screen.dataset.step=s;steps.forEach((l,i)=>l.classList.toggle('in',i===s));
-  if(!wide){const r=steps[s].getBoundingClientRect();screen.style.setProperty('--e',calm?1:clamp((line-r.top)/(r.height*.45)));flow.style.setProperty('--view',view.offsetHeight+'px')}
-  const q=calm?1:prog(track);want=Math.round(clamp(q/.82)*(NF-1));red.style.setProperty('--e',clamp((q-.68)/.14));paint();
+  if(!wide){const r=steps[s].getBoundingClientRect();screen.style.setProperty('--e',clamp((line-r.top)/(r.height*.45)));flow.style.setProperty('--view',view.offsetHeight+'px')}
+  const q=prog(track);want=Math.round(clamp(q/.82)*(NF-1));red.style.setProperty('--e',clamp((q-.68)/.14));paint();
 }
 const req=()=>{if(!queued){queued=true;requestAnimationFrame(onScroll)}};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
